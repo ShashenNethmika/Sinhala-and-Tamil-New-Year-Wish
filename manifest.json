@@ -1,0 +1,11 @@
+{
+  "name": "Avurudu 2027 • New Year Wishes",
+  "short_name": "Avurudu 2027",
+  "description": "Create and share Sinhala and Tamil New Year greeting cards.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1d16",
+  "theme_color": "#10291f",
+  "lang": "en"
+}
