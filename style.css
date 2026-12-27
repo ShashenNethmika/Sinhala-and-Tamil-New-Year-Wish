@@ -4,3 +4,7 @@
 
 /* Optional wish message and content-sized backing panels */
 .wish-toggle{margin:2px 0 0!important}.editor textarea:disabled,.editor input:disabled{opacity:.42;cursor:not-allowed}.editor input[type=range]:disabled{opacity:.35}
+
+
+/* Independent vertical positioning sliders */
+.editor input[type="range"]:disabled{opacity:.35}

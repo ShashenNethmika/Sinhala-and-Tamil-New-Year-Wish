@@ -35,3 +35,9 @@ Official 2027 nakath times are intentionally not hard-coded until published by t
 
 ## Credits
 Created by [Shashen Nethmika](https://linktr.ee/Shashen_Nethmika).
+
+
+### Independent text positioning
+- Use the **Wish vertical position** slider to move the wish message up or down.
+- Use the **Name vertical position** slider to move the sender name independently.
+- Negative values move text up; positive values move it down. Both start at the original default position.
