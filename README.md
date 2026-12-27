@@ -4,7 +4,7 @@ A modern, responsive, trilingual greeting-card experience for Sri Lanka's Sinhal
 
 ## Features
 - **Three languages:** English, සිංහල and தமிழ் interface.
-- **Personalised greeting cards:** Add a name, custom message and name colour.
+- **Personalised greeting cards:** Add a name and custom greeting, independently adjust greeting and name font sizes, and choose the name colour.
 - **Four designs:** Classic (uses the original `Post.jpg` artwork when available), Golden, Floral and Minimal.
 - **Download & share:** Export a high-resolution PNG or use the device's native share sheet where supported.
 - **2027 countdown:** Counts down to 14 April 2027, 12:00 a.m. Sri Lanka time (UTC+5:30).
