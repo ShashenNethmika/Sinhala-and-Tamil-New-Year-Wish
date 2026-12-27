@@ -28,7 +28,7 @@ function drawCard(){
  if(selectedTemplate==="classic"&&originalArt.complete&&originalArt.naturalWidth){
    ctx.drawImage(originalArt,0,0,w,h);
    if(includeWish)drawTextPanel(message,w/2,220,w-220,wishSize,"#fff5d9",2);
-   drawTextPanel(name,w/2,1030,w-220,nameSize,nameColor,2);
+   drawTextPanel(name,w/2,990,w-220,nameSize,nameColor,2);
    if(year){ctx.font="800 32px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff5d9";ctx.fillText("AVURUDU 2027",w/2,1160)}
  } else {
    drawPremiumCard(selectedTemplate,name,message,nameColor,wishSize,nameSize,year,includeWish);
@@ -86,9 +86,9 @@ function drawPremiumCard(style,name,message,nameColor,wishSize,nameSize,year,inc
  if(currentLang==="ta"){ctx.font="600 40px 'Noto Sans Tamil',sans-serif";ctx.fillStyle=t.ink;ctx.fillText("இனிய புத்தாண்டு வாழ்த்துகள்",w/2,395)}
  else {ctx.font="600 42px 'Noto Sans Sinhala',sans-serif";ctx.fillStyle=t.ink;ctx.fillText("සුබ අලුත් අවුරුද්දක් වේවා!",w/2,400)}
  // Each translucent backing panel hugs its text and grows with its font size.
- if(includeWish)drawTextPanel(message,w/2,635,w-310,wishSize,t.ink,4);
+ if(includeWish)drawTextPanel(message,w/2,565,w-310,wishSize,t.ink,4);
  ctx.fillStyle=t.accent;ctx.font="700 24px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillText("WITH BEST WISHES",w/2,925);
- drawTextPanel(name,w/2,1040,w-300,nameSize,nameColor,2);
+ drawTextPanel(name,w/2,990,w-300,nameSize,nameColor,2);
  if(year){ctx.fillStyle=t.accent;ctx.font="800 78px 'DM Sans',sans-serif";ctx.fillText("2027",w/2,1200)}
  ctx.fillStyle=t.ink;ctx.font="500 20px 'DM Sans',sans-serif";ctx.fillText("SRI LANKA  •  NEW BEGINNINGS",w/2,1280);
 }
