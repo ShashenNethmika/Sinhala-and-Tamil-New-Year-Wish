@@ -27,9 +27,9 @@ function drawCard(){
  ctx.clearRect(0,0,w,h);
  if(selectedTemplate==="classic"&&originalArt.complete&&originalArt.naturalWidth){
    ctx.drawImage(originalArt,0,0,w,h);
-   if(includeWish)drawTextPanel(message,w/2,220,w-220,wishSize,"#fff5d9",2);
-   drawTextPanel(name,w/2,990,w-220,nameSize,nameColor,2);
-   if(year){ctx.font="800 32px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff5d9";ctx.fillText("AVURUDU 2027",w/2,1160)}
+   const namePanel=drawTextPanel(name,w/2,1030,w-220,nameSize,nameColor,2);
+   if(includeWish)drawTextPanel(message,w/2,{bottom:namePanel.top-22},w-220,wishSize,"#fff5d9",2);
+   if(year){ctx.font="800 32px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff5d9";ctx.fillText("AVURUDU 2027",w/2,1250)}
  } else {
    drawPremiumCard(selectedTemplate,name,message,nameColor,wishSize,nameSize,year,includeWish);
  }
@@ -51,20 +51,23 @@ function drawTextPanel(text,x,centerY,maxWidth,fontSize,color,maxLines=3){
  }
  if(line)lines.push(line);
  const visibleLines=lines.slice(0,maxLines);
- if(!visibleLines.length)return;
+ if(!visibleLines.length)return null;
  const lineHeight=fontSize*1.32;
  const textHeight=visibleLines.length*lineHeight;
  const measuredWidth=Math.max(...visibleLines.map(part=>ctx.measureText(part).width));
  const panelWidth=Math.min(maxWidth+64,measuredWidth+88);
  const panelHeight=textHeight+54;
  const panelX=Math.max(36,Math.min(canvas.width-panelWidth-36,x-panelWidth/2));
- const panelY=Math.max(36,Math.min(canvas.height-panelHeight-36,centerY-panelHeight/2));
+ const requestedTop=typeof centerY==="object"?centerY.bottom-panelHeight:centerY-panelHeight/2;
+ const panelY=Math.max(36,Math.min(canvas.height-panelHeight-36,requestedTop));
+ const textCenterY=panelY+panelHeight/2;
  ctx.save();
  ctx.fillStyle="rgba(0,0,0,.68)";
  roundedRect(ctx,panelX,panelY,panelWidth,panelHeight,28);
  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color;
- visibleLines.forEach((part,i)=>ctx.fillText(part,x,centerY-textHeight/2+lineHeight*(i+.5),maxWidth));
+ visibleLines.forEach((part,i)=>ctx.fillText(part,x,textCenterY-textHeight/2+lineHeight*(i+.5),maxWidth));
  ctx.restore();
+ return {top:panelY,bottom:panelY+panelHeight,height:panelHeight};
 }
 function drawPremiumCard(style,name,message,nameColor,wishSize,nameSize,year,includeWish){
  const w=canvas.width,h=canvas.height;
@@ -85,12 +88,11 @@ function drawPremiumCard(style,name,message,nameColor,wishSize,nameSize,year,inc
  ctx.font="700 30px 'DM Sans',sans-serif";ctx.fillText("SINHALA & TAMIL NEW YEAR",w/2,320);
  if(currentLang==="ta"){ctx.font="600 40px 'Noto Sans Tamil',sans-serif";ctx.fillStyle=t.ink;ctx.fillText("இனிய புத்தாண்டு வாழ்த்துகள்",w/2,395)}
  else {ctx.font="600 42px 'Noto Sans Sinhala',sans-serif";ctx.fillStyle=t.ink;ctx.fillText("සුබ අලුත් අවුරුද්දක් වේවා!",w/2,400)}
- // Each translucent backing panel hugs its text and grows with its font size.
- if(includeWish)drawTextPanel(message,w/2,565,w-310,wishSize,t.ink,4);
- ctx.fillStyle=t.accent;ctx.font="700 24px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillText("WITH BEST WISHES",w/2,925);
- drawTextPanel(name,w/2,990,w-300,nameSize,nameColor,2);
- if(year){ctx.fillStyle=t.accent;ctx.font="800 78px 'DM Sans',sans-serif";ctx.fillText("2027",w/2,1200)}
- ctx.fillStyle=t.ink;ctx.font="500 20px 'DM Sans',sans-serif";ctx.fillText("SRI LANKA  •  NEW BEGINNINGS",w/2,1280);
+ // Stack the optional wish immediately above the name; each dark panel hugs its text.
+ const namePanel=drawTextPanel(name,w/2,1030,w-300,nameSize,nameColor,2);
+ if(includeWish)drawTextPanel(message,w/2,{bottom:namePanel.top-22},w-310,wishSize,t.ink,3);
+ if(year){ctx.fillStyle=t.accent;ctx.font="800 78px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillText("2027",w/2,1250)}
+ ctx.fillStyle=t.ink;ctx.font="500 20px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.fillText("SRI LANKA  •  NEW BEGINNINGS",w/2,1310);
 }
 ["wishSize","nameSize"].forEach(id=>$("#"+id).addEventListener("input",()=>{
  const value=$("#"+id).value;
