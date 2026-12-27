@@ -1,35 +1,37 @@
-# 🎆 Custom New Year Wish Card Generator
+# Avurudu 2027 • Sinhala & Tamil New Year Wish Generator
 
-A simple, interactive, and mobile-responsive web application that allows users to generate personalized Sinhala and Tamil New Year wish cards. Users can enter their name, and the app uses the HTML5 Canvas API to draw it onto a beautifully designed template.
+A modern, responsive, trilingual greeting-card experience for Sri Lanka's Sinhala and Tamil New Year 2027. Create a personalised card in English, Sinhala or Tamil, download it as a PNG, or share it from supported devices.
 
-## ✨ Features
+## Features
+- **Three languages:** English, සිංහල and தமிழ் interface.
+- **Personalised greeting cards:** Add a name, custom message and name colour.
+- **Four designs:** Classic (uses the original `Post.jpg` artwork when available), Golden, Floral and Minimal.
+- **Download & share:** Export a high-resolution PNG or use the device's native share sheet where supported.
+- **2027 countdown:** Counts down to 14 April 2027, 12:00 a.m. Sri Lanka time (UTC+5:30).
+- **Cultural highlights:** Short introductions to familiar New Year traditions.
+- **Responsive & accessible:** Mobile-friendly layout, keyboard-friendly controls and reduced-motion support.
+- **Installable PWA foundation:** Web app manifest and service worker.
+- **Original project features retained:** Donation QR modal, author link and original artwork asset.
 
-* **Custom Image Generation:** Dynamically writes the user's name onto a pre-designed template.
-* **One-Click Download:** Users can instantly download their generated image.
-* **Mobile Responsive:** Perfectly adapts to any screen size.
-* **Smooth Animations:** Includes CSS animations for a modern user experience.
+## Run locally
+1. Clone or download this repository.
+2. Open the folder in VS Code.
+3. Start a local web server (for example, the Live Server extension).
+4. Open the local URL in a modern browser.
 
-## 🛠️ Technologies Used
+A local server is recommended for service-worker support and reliable image export.
 
-* **HTML5** (Canvas API)
-* **CSS3** (Flexbox, Animations)
-* **Vanilla JavaScript** (DOM Manipulation)
+## Project files
+- `index.html` — page structure and content
+- `style.css` — responsive visual design
+- `script.js` — language switching, countdown and card generation
+- `manifest.json` — install metadata
+- `service-worker.js` — basic offline caching
+- `Post.jpg` — original Classic card artwork
+- `donate-qr.jpg` — optional donation QR image
 
-## 🚀 Live Demo
+## 2027 auspicious times
+Official 2027 nakath times are intentionally not hard-coded until published by the relevant Sri Lankan authorities. Please consult official announcements before relying on auspicious times.
 
-Check out the live project here: [Click to view Live Demo](https://shashennethmika.github.io/Sinhala-and-Tamil-New-Year-Wish/) 
-*(Note: Replace `ShashenNethmika` with your actual GitHub username).*
-
-## 💻 How to Run Locally
-
-Because this project uses the HTML5 `<canvas>` element to manipulate images, running the `index.html` file directly by double-clicking it may cause CORS (Cross-Origin Resource Sharing) issues when downloading.
-
-To run it properly on your computer:
-1. Clone this repository or download the files.
-2. Open the project folder in **VS Code**.
-3. Use the **Live Server** extension to open `index.html`.
-
-## 👨‍💻 Author
-
-Created with ❤️ by **Shashen Nethmika**
-* 🔗 [My Linktree](https://linktr.ee/Shashen_Nethmika)
+## Credits
+Created by [Shashen Nethmika](https://linktr.ee/Shashen_Nethmika).

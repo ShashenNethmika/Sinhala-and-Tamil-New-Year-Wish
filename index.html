@@ -1,52 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Year Wish By Shashen</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10291f">
+  <meta name="description" content="Create and share beautiful Sinhala and Tamil New Year 2027 greeting cards.">
+  <title>Avurudu 2027 • New Year Wishes</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Avurudu home"><span class="brand-mark">අ</span><span>AVURUDU<span class="brand-year"> 2027</span></span></a>
+    <nav class="top-actions" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="si">සිං</button><button class="lang-btn" data-lang="ta">தமிழ்</button>
+    </nav>
+  </header>
 
-    <h1>සුබ අලුත් අවුරුද්දක් වේවා!</h1>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">A NEW BEGINNING • 2027</span></span>
+        <h1 data-i18n="heroTitle">A season of <em>joy,</em><br>hope & togetherness.</h1>
+        <p data-i18n="heroText">Celebrate the Sinhala and Tamil New Year. Create a wish, share the happiness, and welcome a beautiful new beginning.</p>
+        <a class="primary-btn" href="#create" data-i18n="createBtn">Create your wish <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of traditional New Year decorations">
+        <div class="sun"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="kotta"><span>✺</span></div><div class="art-leaf leaf-a">❧</div><div class="art-leaf leaf-b">❧</div>
+        <div class="art-caption"><span data-i18n="heroArtTop">THE SRI LANKAN NEW YEAR</span><strong>සුබ අලුත් අවුරුද්දක්<br>இனிய புத்தாண்டு வாழ்த்துகள்</strong></div>
+      </div>
+    </section>
 
-    <div class="container">
-        <label for="nameInput">ඔබගේ නම මෙතැනට යොදන්න</label>
-        <input type="text" id="nameInput" placeholder="Enter Your Name">
-        <button onclick="generateWishCard()">Generate Custom Wish Card</button>
-    </div>
+    <section class="countdown-section">
+      <div><span class="eyebrow" data-i18n="countLabel">COUNTING DOWN TO THE NEW YEAR</span><h2 data-i18n="countTitle">The celebration starts soon.</h2></div>
+      <div class="countdown" aria-live="polite">
+        <div><strong id="days">000</strong><span data-i18n="days">DAYS</span></div><b>:</b>
+        <div><strong id="hours">00</strong><span data-i18n="hours">HOURS</span></div><b>:</b>
+        <div><strong id="minutes">00</strong><span data-i18n="minutes">MINUTES</span></div><b>:</b>
+        <div><strong id="seconds">00</strong><span data-i18n="seconds">SECONDS</span></div>
+      </div>
+      <p class="count-note" data-i18n="countNote">Countdown target: 14 April 2027 • Sri Lanka time (UTC+5:30)</p>
+    </section>
 
-    <canvas id="wishCanvas"></canvas>
-
-    <button id="downloadBtn" onclick="downloadImage()">Download Your Image</button>
-
-    <div id="donate-modal" class="modal">
-        <div class="modal-content" id="modal-content">
-            <button id="close-modal" class="close-btn">✕</button>
-            <h3>Support My Work 🪷</h3>
-            <p class="modal-text">If you enjoyed using this Vesak Card Generator, consider buying me a coffee or sending
-                a small donation to support future projects!</p>
-
-            <div class="qr-container">
-                <img src="donate-qr.jpg" alt="Donation QR Code"
-                    onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23fed7aa\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' font-family=\'sans-serif\' font-size=\'14\' fill=\'%23c2410c\' text-anchor=\'middle\' dy=\'.3em\'%3EAdd donate-qr.png%3C/text%3E%3C/svg%3E'">
-            </div>
-
-            <p class="modal-footer-text">Scan this QR code using your Banking App, LANKAQR, or Crypto Wallet.</p>
+    <section class="section" id="create">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="makerEyebrow">MAKE IT PERSONAL</span><h2 data-i18n="makerTitle">Your wish, your way.</h2></div><p data-i18n="makerText">Add your name and a message. Choose a design and share your festive greeting.</p></div>
+      <div class="maker-grid">
+        <form class="editor panel" id="wishForm">
+          <label for="nameInput" data-i18n="nameLabel">Your name</label>
+          <input id="nameInput" maxlength="32" autocomplete="name" placeholder="Enter your name" required>
+          <label for="messageInput" data-i18n="messageLabel">Your message</label>
+          <textarea id="messageInput" rows="3" maxlength="110" placeholder="Wishing you peace, prosperity and happiness..."></textarea>
+          <label data-i18n="designLabel">Choose a design</label>
+          <div class="templates">
+            <button type="button" class="template active" data-template="classic"><span class="swatch classic-swatch">අ</span><span data-i18n="classic">Classic</span></button>
+            <button type="button" class="template" data-template="gold"><span class="swatch gold-swatch">✺</span><span data-i18n="gold">Golden</span></button>
+            <button type="button" class="template" data-template="floral"><span class="swatch floral-swatch">❀</span><span data-i18n="floral">Floral</span></button>
+            <button type="button" class="template" data-template="minimal"><span class="swatch minimal-swatch">2027</span><span data-i18n="minimal">Minimal</span></button>
+          </div>
+          <label for="textColor" data-i18n="colorLabel">Name colour</label>
+          <div class="color-row"><input id="textColor" type="color" value="#f5d88a"><span data-i18n="colorHint">Pick a colour for your name</span></div>
+          <label class="check-row"><input id="includeYear" type="checkbox" checked><span data-i18n="includeYear">Include 2027 on my card</span></label>
+          <button class="primary-btn full-btn" type="submit" data-i18n="generate">Generate wish card ✨</button>
+          <p class="form-hint" data-i18n="privacyHint">Your card is created in your browser. Your name is not uploaded.</p>
+        </form>
+        <div class="preview-wrap">
+          <div class="preview-top"><span data-i18n="previewLabel">LIVE PREVIEW</span><span class="preview-pill">PNG READY</span></div>
+          <div class="canvas-frame"><canvas id="wishCanvas" width="1080" height="1350" aria-label="Your generated New Year wish card"></canvas><div class="empty-preview" id="emptyPreview"><span>✺</span><strong data-i18n="previewEmpty">Your card will appear here</strong><small data-i18n="previewSub">Enter your name and generate your greeting</small></div></div>
+          <div class="preview-actions"><button class="secondary-btn" id="downloadBtn" disabled data-i18n="download">↓ Download PNG</button><button class="share-btn" id="shareBtn" disabled data-i18n="share">↗ Share</button></div>
+          <p class="preview-note" data-i18n="classicNote">The Classic design uses the original Post.jpg artwork when available.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section culture-section">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="cultureEyebrow">ROOTED IN TRADITION</span><h2 data-i18n="cultureTitle">Little moments. Big meaning.</h2></div><p data-i18n="cultureText">A few much-loved traditions that make the New Year special.</p></div>
+      <div class="culture-grid">
+        <article class="culture-card"><span>🪔</span><h3 data-i18n="c1Title">Lighting the hearth</h3><p data-i18n="c1Text">Families come together to light the hearth and begin the year with good wishes.</p></article>
+        <article class="culture-card"><span>🥛</span><h3 data-i18n="c2Title">Boiling milk</h3><p data-i18n="c2Text">The overflowing milk pot symbolises abundance, prosperity and a fresh start.</p></article>
+        <article class="culture-card"><span>🍚</span><h3 data-i18n="c3Title">Sharing the meal</h3><p data-i18n="c3Text">Traditional sweetmeats and a family meal bring loved ones around one table.</p></article>
+        <article class="culture-card"><span>🙏</span><h3 data-i18n="c4Title">Paying respect</h3><p data-i18n="c4Text">Offer betel, share blessings and strengthen bonds across generations.</p></article>
+      </div>
+    </section>
+
+    <section class="nakath-banner"><div><span class="eyebrow" data-i18n="nakathEyebrow">PLAN YOUR CELEBRATION</span><h2 data-i18n="nakathTitle">New Year customs & nakath times</h2><p data-i18n="nakathText">Official 2027 auspicious times will be added after they are announced by the relevant authorities. Check trusted official notices before planning rituals.</p></div><span class="nakath-icon">☼</span></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main"><a class="brand" href="#"><span class="brand-mark">අ</span><span>AVURUDU<span class="brand-year"> 2027</span></span></a><p data-i18n="footerText">Made to share a little more happiness this New Year.</p><button id="donate-btn" class="donate-btn">☕ <span data-i18n="donate">Support this project</span></button></div>
+    <div class="footer-bottom"><span>© 2027 • <a href="https://linktr.ee/Shashen_Nethmika" target="_blank" rel="noopener noreferrer">Shashen Nethmika</a></span><span data-i18n="footerMade">Made with care in Sri Lanka 🇱🇰</span></div>
+  </footer>
+
+  <div id="donate-modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+      <button id="close-modal" class="close-btn" aria-label="Close">✕</button><span class="modal-flower">✺</span>
+      <h3 id="donateTitle" data-i18n="donateTitle">Support my work</h3><p data-i18n="donateText">If you enjoy this little project, you can support future updates with a small contribution.</p>
+      <img src="donate-qr.jpg" alt="Donation QR code" class="donate-qr" onerror="this.style.display='none'">
+      <small data-i18n="donateScan">Scan with your banking app or LANKAQR app.</small>
     </div>
-
-    <footer class="footer">
-        <button id="donate-btn" class="btn-donate">☕ Tea Ekak Bonna Kiyak Hari Denna 🥲</button>
-        <div class="footer-content">
-            <p>Made By <a href="https://linktr.ee/Shashen_Nethmika" target="_blank" rel="noopener noreferrer">Shashen
-                    Nethmika</a> <span class="heart-pulse">💜</span></p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  </div>
+  <script src="script.js" defer></script>
 </body>
-
 </html>
